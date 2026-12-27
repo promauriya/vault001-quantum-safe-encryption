@@ -6,7 +6,6 @@ import vault001 as v
 
 out = root / "test-vectors"
 key = "vault-key-1:" + bytes(range(32)).hex()
-(out / "test.key").write_text(key + "\n")
 
 def seal(plain, n):
     buf = io.BytesIO()

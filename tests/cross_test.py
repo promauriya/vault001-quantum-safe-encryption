@@ -46,7 +46,8 @@ def check(ok, label):
         failures.append(label); print("FAIL", label)
 
 vec = json.loads((root / "test-vectors/vectors.json").read_text())
-vkey = root / "test-vectors/test.key"
+vkey = work / "sample-key"
+vkey.write_text(vec["key"] + "\n")
 plain = {n: os.urandom(n) for n in (0, 1, 1048576, 2500000)}
 for n, data in plain.items():
     (work / f"p{n}").write_bytes(data)
