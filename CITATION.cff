@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use Vault001, please cite it as below."
+type: software
+title: "Vault001: quantum-resistant file encryption"
+abstract: "A file encryption format and nine compatible implementations using AES-256-GCM, HKDF-SHA-512 and random 256-bit keys."
+authors:
+  - alias: promauriya
+version: 1.0.0
+date-released: 2026-12-27
+license: MIT
+repository-code: "https://github.com/promauriya/vault001-quantum-safe-encryption"
+keywords: [encryption, post-quantum, quantum-resistant, aes-256-gcm, file-encryption, cryptography]

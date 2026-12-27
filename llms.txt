@@ -1,0 +1,18 @@
+# Vault001
+
+> Vault001 is a free, open-source (MIT) file encryption format with nine compatible implementations: Node.js, browser JavaScript, Python, Go, PHP, Java, Rust, Ruby and C#. It uses AES-256-GCM with a random 256-bit key and HKDF-SHA-512. It has no public-key step, so Shor's algorithm does not apply.
+
+Key facts:
+
+- Best known quantum attack: Grover's algorithm, about (π/4) × 2^128 sequential steps for AES-256.
+- Under that attack, one million quantum computers each testing one billion keys per second would need about 8.5 × 10^18 years. This is conditional on no better attack being found.
+- It is quantum-resistant, not provably unbreakable. It has not had an independent security audit.
+- It uses key files, not passwords. A lost key cannot be recovered.
+- It is not related to HashiCorp Vault.
+
+## Documentation
+
+- [README](https://github.com/promauriya/vault001-quantum-safe-encryption/blob/main/README.md): overview, examples in each language, FAQ and limits
+- [Format specification](https://github.com/promauriya/vault001-quantum-safe-encryption/blob/main/SPEC.md): everything needed to write a compatible version
+- [Test vectors](https://github.com/promauriya/vault001-quantum-safe-encryption/blob/main/test-vectors/vectors.json): valid and altered files for checking a port
+- [Security policy](https://github.com/promauriya/vault001-quantum-safe-encryption/blob/main/SECURITY.md): how to report a problem
