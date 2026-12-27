@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Vault001: quantum-resistant file encryption (AES-256)</title>
+<meta name="description" content="Free, open-source file encryption with AES-256-GCM. Works in Node.js, browsers, Python, Go, PHP, Java, Rust, Ruby and C#. See how long a quantum computer would need.">
+<link rel="canonical" href="https://promauriya.github.io/vault001-quantum-safe-encryption/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vault001: quantum-resistant file encryption">
+<meta property="og:description" content="AES-256-GCM file encryption that works the same in nine languages.">
+<meta property="og:url" content="https://promauriya.github.io/vault001-quantum-safe-encryption/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"SoftwareSourceCode","name":"Vault001","description":"Quantum-resistant file encryption format and toolkit using AES-256-GCM, HKDF-SHA-512 and random 256-bit keys.","codeRepository":"https://github.com/promauriya/vault001-quantum-safe-encryption","license":"https://opensource.org/license/mit","programmingLanguage":["JavaScript","Python","Go","PHP","Java","Rust","Ruby","C#"],"version":"1.0.0"},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Can a quantum computer break AES-256?","acceptedAnswer":{"@type":"Answer","text":"Not with any publicly known attack. With Grover's algorithm, one million quantum computers each testing one billion keys per second would need about 8.5 × 10^18 years."}},
+{"@type":"Question","name":"What happens if I lose the key?","acceptedAnswer":{"@type":"Answer","text":"The files cannot be recovered. There is no back door."}}]}]}
+</script>
+<style>
+:root{color-scheme:light dark;--line:#8885;--accent:light-dark(#0b5d4e,#6fd6bf)}
+body{font:17px/1.6 system-ui,sans-serif;max-width:44rem;margin:0 auto;padding:2rem 1.2rem 4rem}
+h1{font-size:2rem;line-height:1.2}h2{margin-top:2.5rem}a{color:var(--accent)}
+section.box{border:1px solid var(--line);border-radius:8px;padding:0 1.2rem 1.2rem;margin-top:2rem}
+label{display:block;margin:.9rem 0 .2rem;font-weight:600}
+input,button,select{font:inherit;max-width:100%;box-sizing:border-box}
+input[type=text],select{width:100%;padding:.45rem}button{padding:.45rem 1rem;margin:.8rem .5rem 0 0;cursor:pointer}
+output{display:block;margin-top:1rem;font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<h1>Vault001: quantum-resistant file encryption</h1>
+<p>Vault001 encrypts files with AES-256-GCM and a random 256-bit key. With the best attack publicly known, one million quantum computers, each testing one billion keys per second, would need about 8.5 × 10¹⁸ years to find the key.</p>
+<p><a href="https://github.com/promauriya/vault001-quantum-safe-encryption">Get the code on GitHub</a>: Node.js, browser, Python, Go, PHP, Java, Rust, Ruby and C#.</p>
+
+<section class="box">
+<h2>How long would a quantum computer need?</h2>
+<label for="machines">Number of quantum computers</label>
+<select id="machines"><option value="0">1</option><option value="3">1 thousand</option><option value="6" selected>1 million</option><option value="9">1 billion</option><option value="12">1 trillion</option></select>
+<label for="rate">Keys each one tests per second, in sequence</label>
+<select id="rate"><option value="6">1 million</option><option value="9" selected>1 billion</option><option value="12">1 trillion</option><option value="15">1 quadrillion</option></select>
+<output id="years"></output>
+<p>This assumes Grover's algorithm on error-corrected machines. No machine today comes close to these speeds. It can't account for attacks nobody has found yet, or for a stolen key.</p>
+</section>
+
+<section class="box">
+<h2>Try it in your browser</h2>
+<p>Your file and key stay on your device. This page is blocked from sending data anywhere.</p>
+<label for="key">Key</label>
+<input id="key" type="text" autocomplete="off" spellcheck="false">
+<button id="make" type="button">Make a new key</button><button id="savekey" type="button">Save key</button>
+<label for="file">File (up to 200 MB)</label>
+<input id="file" type="file"><br>
+<button id="enc" type="button">Encrypt</button><button id="dec" type="button">Decrypt</button>
+<output id="status" aria-live="polite"></output>
+</section>
+
+<h2>Can a quantum computer break AES-256?</h2>
+<p>Not with any publicly known attack. Grover's algorithm cuts the search from 2²⁵⁶ to about 2¹²⁸ steps, which is still far out of reach. Quantum computers mainly threaten RSA and elliptic curves, which Vault001 doesn't use.</p>
+<h2>What happens if I lose the key?</h2>
+<p>The files cannot be recovered. There is no back door, so back up your key.</p>
+<h2>Has it been audited?</h2>
+<p>No. The nine versions are tested against each other, but there has been no independent security audit.</p>
+</main>
+<script type="module" src="site.js"></script>
+</body>
+</html>
