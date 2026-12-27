@@ -1,0 +1,12 @@
+# Never commit real keys or private data
+*.key
+*.vault
+!test-vectors/*.vault
+
+node_modules/
+__pycache__/
+target/
+bin/
+obj/
+*.class
+*.tmp
