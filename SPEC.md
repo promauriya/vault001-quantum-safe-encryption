@@ -55,7 +55,7 @@ A file can have at most 2^32 chunks (4 PiB).
 
 ## Checking your version
 
-[`test-vectors/vectors.json`](test-vectors/vectors.json) lists valid files with their derived keys and plaintext SHA-256 values, plus altered files that must be rejected. The key is in `test-vectors/test.key`. It is public, so never use it for real data.
+[`test-vectors/vectors.json`](test-vectors/vectors.json) lists valid files with their derived keys and plaintext SHA-256 values, plus altered files that must be rejected. The sample key is in the same file. It is public, so never use it for real data.
 
 ## Security notes
 
