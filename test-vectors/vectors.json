@@ -1,0 +1,56 @@
+{
+  "format": "VAULT001",
+  "key": "vault-key-1:000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "valid": [
+    {
+      "file": "empty.vault",
+      "plaintext_size": 0,
+      "plaintext_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "salt_hex": "0101010101010101010101010101010101010101010101010101010101010101",
+      "file_key_hex": "6b71d3d86c3c2e10f9d3a95ac9e3f8ea799df82f9978c380fe90b4f4eb31cecf",
+      "key_check_hex": "2e9fadf2e503037e54b60e92549758b76b809a115cbe560395b4e25173985638"
+    },
+    {
+      "file": "one-byte.vault",
+      "plaintext_size": 1,
+      "plaintext_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "salt_hex": "0202020202020202020202020202020202020202020202020202020202020202",
+      "file_key_hex": "56aa19b6ab63cef40d676b4dd730fa7ba814b991b858b39a7e615af1efd329b2",
+      "key_check_hex": "052cee8211b627e1020f50bf220e64a79f7bf948f8c8f9c20cebf90ea84c13dc"
+    },
+    {
+      "file": "hello.vault",
+      "plaintext_size": 22,
+      "plaintext_sha256": "4a1998857780c9a881a6315fdf3e7fa5be30fff2ad7c201e2867747b05baffaf",
+      "salt_hex": "0303030303030303030303030303030303030303030303030303030303030303",
+      "file_key_hex": "c8fc033adbe9631a2ed34c712a60d00aaf7bbf484ca5c87361d446daee24f8dd",
+      "key_check_hex": "fe9ae9c90d2e4696b4903b34aed0e72a7d5e4ed1b2d8be2c8f6b5632c72f0ac0"
+    },
+    {
+      "file": "exact-chunk.vault",
+      "plaintext_size": 1048576,
+      "plaintext_sha256": "3617860390ce98fe34c1bb89382ea7122d3b6890069e30a078892492ba0c774d",
+      "salt_hex": "0404040404040404040404040404040404040404040404040404040404040404",
+      "file_key_hex": "0d43d3ba70daece58f90456fc0c432bda6f9cae1846e5e38e20bf81748921c26",
+      "key_check_hex": "6d55f3122ff4f56c8201ce50dfa405236f475b4de6d4c9af783d14752515fe10"
+    },
+    {
+      "file": "two-chunks.vault",
+      "plaintext_size": 1048577,
+      "plaintext_sha256": "82bc07217c48a73c887818b05e1ad391ded5c197b8f3dab97edfcba5d8f8bcab",
+      "salt_hex": "0505050505050505050505050505050505050505050505050505050505050505",
+      "file_key_hex": "f7ba3f116772c6722065fc943355c34ec6b445e5dd379e2bce4efe855f7ee334",
+      "key_check_hex": "466c7bd18e4c7a96c533965b314c6fc14889e35095ca4e16d71e3f8a4aa048f7"
+    }
+  ],
+  "invalid": [
+    "invalid-bad-magic.vault",
+    "invalid-bad-salt.vault",
+    "invalid-bad-key-check.vault",
+    "invalid-bad-data.vault",
+    "invalid-bad-tag.vault",
+    "invalid-cut-short.vault",
+    "invalid-header-only.vault",
+    "invalid-extra-byte.vault"
+  ]
+}
